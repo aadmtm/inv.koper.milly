@@ -1,0 +1,109 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Invoice koper.milly</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f4;color:#40243a;font:15px Arial,sans-serif}nav,main{width:min(940px,94%);margin:auto}nav,button,.brand,.sum,.row,.price{display:flex;align-items:center}nav{padding:30px 0;gap:12px}.brand{margin-right:auto;gap:9px;font:bold 30px Georgia;letter-spacing:-1.5px}button{background:white;border:1px solid #dccfd5;border-radius:10px;padding:13px 18px;color:inherit;gap:9px;cursor:pointer;font:bold 14px Arial}button:hover{filter:brightness(.94)}button svg,.brand svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.brand svg{width:36px;height:40px;color:#bb5264}.primary{background:#562541;color:white;border-color:transparent}main{background:white;border-radius:22px;box-shadow:0 6px 30px #51243a0b;border:1px solid #ede3df;overflow:hidden;margin-bottom:40px}header{background:linear-gradient(110deg,#fce2dc,#fbd5bf);position:relative;padding:34px 5%;overflow:hidden}h1{font: bold 54px Georgia;letter-spacing:-2px;margin:0 0 9px}header input{background:transparent;border:none;padding:0;font-weight:bold;color:#864654;width:48%}header svg{position:absolute;right:3%;bottom:0;height:100%;max-width:53%}section{padding:32px 5%}.info,.row{display:grid;grid-template-columns:1fr 30%;gap:20px}label,.head{font-weight:bold;font-size:14px}input,textarea,.price{font:inherit;color:inherit;min-width:0;width:100%;border:1px solid #e6dfe2;border-radius:9px;padding:12px;background:white}input:focus,textarea:focus,.price:focus-within{outline:2px solid #d88690}label input,textarea{display:block;margin-top:9px;font:15px Arial}::placeholder{color:#a69aa2}.row{grid-template-columns:36fr 12fr 24fr 23fr 28px;gap:14px;padding:10px 0}.head{margin:30px 0 4px;border-block:1px solid #eee5e7;padding:15px 0;color:#765568}.row>:nth-child(2):not(.printed){text-align:center}.row>:nth-child(4):not(.printed){text-align:right;overflow-wrap:anywhere}.price{padding:0 10px;gap:5px;color:#886979}.price input{border:none;outline:none;color:#40243a;text-align:right;padding-inline:0}.remove,#add{border:none;padding:5px;color:#a3818b}#add{color:#ac415a;padding:12px 0}.bottom{display:grid;grid-template-columns:1fr 42%;gap:6%;border-top:1px dashed #dfd2d7;margin-top:18px;padding-top:25px}textarea{resize:vertical}.sum{justify-content:space-between;background:#fff0ec;padding:20px;border-radius:12px;font-weight:bold;align-self:start;gap:10px}.sum output{font-size:24px;letter-spacing:-.7px;overflow-wrap:anywhere}footer{text-align:center;color:#916574;padding:0 10px 26px;font:italic 16px Georgia}.printed{display:none}
+@media(max-width:680px){nav{flex-wrap:wrap;padding:18px 0}.brand{width:100%}button{font-size:13px;padding:11px}h1{font-size:38px}.info,.bottom{grid-template-columns:1fr;gap:18px}.row{grid-template-columns:21fr 40fr 39fr 26px;gap:6px}.row>:first-child{grid-column:1/-1}.head>:first-child{display:none}.row{font-size:13px}.row input{padding:11px 5px}.price{padding:0 5px}.price input{padding-inline:0}header svg{right:0}section{padding:22px 4%}}
+@media print{body,main{background:white;border:none;box-shadow:none;width:100%;print-color-adjust:exact}button,nav,input,textarea,.remove,#add,.price,label:has(textarea){display:none!important}.printed{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;font-size:15px;font-weight:400}.row,.bottom{break-inside:avoid}header:before{content:'koper.milly';font:bold 22px Georgia}h1{font-size:42px}.row{grid-template-columns:36fr 12fr 24fr 23fr}.bottom{display:flex;justify-content:space-between}.sum{min-width:42%;margin-left:auto}.bottom>.printed{max-width:50%}}
+header input{background:transparent;border:0;padding:0;width:45%;font-weight:bold;color:#864654} .row>b{text-align:right;overflow-wrap:anywhere} .row>.printed{min-width:0}.row>input:nth-of-type(2)+.printed{text-align:center}
+[hidden]{display:none!important}
+#photos{position:absolute;inset:0 0 0 51%;display:flex;gap:3px}
+#photos img{object-fit:cover;object-position:50% 58%;width:0;flex:1;height:100%}
+#controls{position:absolute;right:4%;top:50%;transform:translateY(-50%);display:grid;gap:6px}
+#controls button{justify-content:center;padding:10px;font-size:13px}
+@media screen{header:has(img) #controls{top:auto;bottom:5px;right:1%;transform:none;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:47%}
+header:has(img) #controls button{padding:5px;font-size:11px;background:#fffe}}
+@media print{#controls{display:none}header .printed{width:45%}}
+</style>
+<nav><div class=brand><svg viewBox="0 0 32 36"><rect x="4" y="8" width="24" height="24" rx="6" fill="#fcd7ca"/><path d="M11 8V3h10v5M10 32v2m12-2v2M12 14v12m8-12-8 7m3-3 6 8" stroke-width="2.6"/></svg>koper.milly</div>
+<button id=fresh><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Invoice Baru</button>
+<button class=primary id=save><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Cetak / Simpan PDF</button></nav>
+<main><header><h1>Invoice</h1><input id=code aria-label="Nomor invoice" value="INV-001">
+<div id="photos"></div>
+<div id="controls"><button id="choose">＋ Pilih Foto</button><button id="download" hidden>Simpan Aplikasi</button></div>
+<input type=file id=files accept="image/jpeg,image/png,image/webp" multiple hidden></header>
+<section><div class=info><label>Nama Pelanggan<input id=customer placeholder="Masukkan nama pelanggan"></label><label>Tanggal Invoice<input type=date id=day></label></div>
+<div class="row head"><span>Nama Barang</span><span>Jumlah</span><span>Harga Satuan</span><span>Total</span></div>
+<div id=items></div><button id=add>＋ &nbsp; Tambah Barang</button>
+<div class=bottom><label>Catatan (opsional)<textarea placeholder="Tambahkan catatan untuk pelanggan"></textarea></label><div class=sum>Total Tagihan <output id=total></output></div></div></section>
+<footer>♡ &nbsp; Terima kasih telah berbelanja di koper.milly!</footer></main>
+<script>
+const $=s=>document.querySelector(s),items=$('#items'),fmt=n=>n.toLocaleString('id-ID'),money=n=>'Rp '+fmt(n);
+
+$('#choose').onclick=()=>$('#files').click();
+$('#files').onchange=async e=>{
+ const files=Array.from(e.target.files);
+ e.target.value='';
+ if(!files.length)return;
+ if(files.length>2)return alert('Pilih maksimal dua foto.');
+ try{
+ const images=await Promise.all(files.map(async file=>{
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error();
+ const img=new Image();
+ img.alt='Belanjaan koper.milly';
+ img.src=await new Promise((resolve,reject)=>{
+ const reader=new FileReader();
+ reader.onload=()=>resolve(reader.result);
+ reader.onerror=reject;
+ reader.readAsDataURL(file)
+ });
+ await img.decode();
+ return img
+ }));
+ $('#photos').replaceChildren(...images);
+ $('#choose').textContent='Ganti Foto';
+ $('#download').hidden=false
+ }catch{alert('Gunakan foto JPG, PNG, atau WebP.')}
+};
+$('#download').onclick=()=>{
+ const doc=document.documentElement.cloneNode(true);
+ doc.querySelectorAll('.printed').forEach(x=>x.remove());
+ doc.querySelector('#items').replaceChildren();
+ doc.querySelector('title').textContent='Invoice koper.milly';
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['<!doctype html>',doc.outerHTML],{type:'text/html;charset=utf-8'}));
+ a.download='koper.milly.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+function calc(){
+ let sum=0n;
+ for(let row of items.children){
+ let [name,q,p]=row.querySelectorAll('input');
+ let amount=BigInt(q.value||0)*BigInt(p.value.replaceAll('.',''));
+ row.querySelector('b').textContent=money(amount);sum+=amount
+ }
+ $('#total').textContent=money(sum)
+}
+function addRow(){
+ let r=document.createElement('div');r.className='row';
+ r.innerHTML='<input aria-label="Nama barang" placeholder="Nama barang"><input aria-label="Jumlah" inputmode=numeric maxlength=6 value=1><div class=price>Rp<input aria-label="Harga satuan" inputmode=numeric placeholder=0></div><b></b><button class=remove aria-label="Hapus barang"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>';
+ let [name,q,p]=r.querySelectorAll('input');
+ q.oninput=()=>q.value=q.value.replace(/\D/g,'');q.onblur=()=>{q.value=+q.value||1;calc()};
+ p.oninput=()=>{let digits=p.value.replace(/\D/g,'').slice(0,14);p.value=digits?fmt(+digits):''};
+ r.querySelector('button').onclick=()=>{r.remove();if(!items.children.length)addRow();calc()};
+ items.append(r);calc();return name
+}
+items.oninput=calc;$('#add').onclick=()=>addRow().focus();
+function reset(){
+ $('#day').valueAsNumber=Date.now()-new Date().getTimezoneOffset()*60000;
+ $('#customer').value=$('textarea').value='';items.replaceChildren();addRow()
+}
+reset();
+$('#fresh').onclick=()=>{if(confirm('Buat invoice baru dan hapus isian saat ini?')){
+ let c=$('#code');c.value=/\d+$/.test(c.value)?c.value.replace(/\d+$/,n=>String(BigInt(n)+1n).padStart(n.length,'0')):'INV-001';reset()
+}};
+function prepare(){
+ document.querySelectorAll('.printed').forEach(e=>e.remove());
+ document.querySelectorAll('input:not([type=file]),textarea').forEach(el=>{
+ let span=document.createElement('span');span.className='printed';
+ let price=el.closest('.price');
+ span.textContent=price?'Rp '+(el.value||0):el.type==='date'&&el.value?new Date(el.value+'T00:00').toLocaleDateString('id-ID',{dateStyle:'long'}):el.value;
+ (price||el.closest('.bottom label')||el).after(span)
+ });
+ document.title='koper.milly '+$('#code').value
+}
+window.onbeforeprint=prepare;
+$('#save').onclick=()=>{
+ for(let el of [$('#code'),$('#customer'),$('#day'),...items.querySelectorAll('input')]){
+ if(!el.value.trim()){el.focus();el.setCustomValidity('Mohon isi kolom ini.');el.reportValidity();el.setCustomValidity('');return}
+ }
+ prepare();window.print()
+}
+</script></html>
